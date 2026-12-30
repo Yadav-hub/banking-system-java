@@ -1,0 +1,124 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+class Solution {
+    public int romanToInt(String s) {
+        int I = 1;
+        int V = 5;
+        int X = 10;
+        int L = 50;
+        int C = 100;
+        int D = 500;
+        int M = 1000;
+
+        int j = 0;
+        int sum = 0;
+        int value1 = 0;
+        int value2 = 0;
+
+        for(int i = 0;i< s.length();i++)
+        {
+            
+            j++;
+            if(i==s.length()-1)
+            {
+                j--;
+            }
+
+            if(s.charAt(i)=='I')
+            {
+                value1 = 1;
+            }
+            else if(s.charAt(i)=='V')
+            {
+                value1 = 5;
+            }
+            else if(s.charAt(i)=='X')
+            {
+                value1 = 10;
+            }
+            else if(s.charAt(i)=='L')
+            {
+                value1 = 50;
+            }
+            else if(s.charAt(i)=='C')
+            {
+                value1 = 100;
+            }
+            else if(s.charAt(i)=='D')
+            {
+                value1 = 500;
+            }
+            else
+            {
+                value1 = 1000;
+            }
+
+            if(s.charAt(j)=='I')
+            {
+                value2 = 1;
+            }
+            else if(s.charAt(j)=='V')
+            {
+                value2 = 5;
+            }
+            else if(s.charAt(j)=='X')
+            {
+                value2 = 10;
+            }
+            else if(s.charAt(j)=='L')
+            {
+                value2 = 50;
+            }
+            else if(s.charAt(j)=='C')
+            {
+                value2 = 100;
+            }
+            else if(s.charAt(j)=='D')
+            {
+                value2 = 500;
+            }
+            else
+            {
+                value2 = 1000;
+            }
+            System.out.println(value1+ "value 1");
+            System.out.println(value2 +"value 2");
+
+            if(value1>value2)
+            {
+                System.out.println("First If");
+                sum+=value1;
+            }
+            else if(value1<value2)
+            {
+                System.out.println("Second if");
+                sum = sum +(value2-value1);
+                System.out.println(sum);
+                i++;
+                j++;
+            }
+            else
+            {
+                System.out.println("Else block");
+                sum += (value1+value2);
+            }
+
+            // if(i==s.length()-1)
+            // {
+            //     System.out.println("Last run");
+            //     sum += value1;
+            //     break;
+            // }
+            System.out.println(sum);
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        Solution obj = new Solution();
+        System.out.println(obj.romanToInt("MCMXCIV"));
+    }
+}
+
+
+    
